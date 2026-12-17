@@ -22,7 +22,15 @@ Pendamping [bioflok_nila](https://github.com/davidsetiadi/bioflok_nila) — peri
 ## Setup WiFi & API
 1. Flash, lalu sambungkan HP ke WiFi **PH-Node-Setup** (atau buka `192.168.4.1`).
 2. Pilih WiFi, isi password, **URL API**, **API key** (opsional), dan **Device ID**, lalu Save.
-3. Cek data lokal: `http://ph-node.local/api/data` atau `http://<IP>/api/data`.
+3. Buka dashboard `http://ph-node.local/` atau `http://<IP>/` dari HP/laptop yang satu WiFi.
+
+## Dashboard web (tanpa LCD)
+- pH dan tegangan Po live (update tiap 2 detik) + grafik 10 menit
+- Status kirim ke API terakhir + tombol **Kirim sekarang**
+- Tombol kalibrasi **pH 7**, **pH 4**, dan **1 titik**
+- Pengaturan URL API, API key, device ID, interval
+
+Endpoint: `GET /api/data`, `POST /api/cmd` (`c=ph7|ph4|ph1&ph=7.2|kirim`), `POST /api/config` (`url`, `key`, `id`, `interval`).
 
 Data dikirim tiap 30 detik (ubah dengan `interval <detik>`):
 
