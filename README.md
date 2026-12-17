@@ -42,7 +42,7 @@ X-API-Key: <api key>        (hanya bila diisi)
 {"device_id":"ph-kolam-1","ph":7.12,"v_ph":2.512,"rssi":-61,"uptime":3600}
 ```
 
-Nama field bisa disesuaikan di fungsi `jsonData()` pada `ph_node/ph_node.ino`.
+Nama field bisa disesuaikan di fungsi `jsonPayload()` pada `ph_node/ph_node.ino`.
 
 ## Perintah Serial (115200, ketik lalu Enter)
 | Perintah | Kegunaan |
