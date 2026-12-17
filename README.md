@@ -42,7 +42,7 @@ X-API-Key: <api key>        (hanya bila diisi)
 {"device_id":"ph-kolam-1","ph":7.12,"v_ph":2.512,"rssi":-61,"uptime":3600}
 ```
 
-Nama field bisa disesuaikan di fungsi `jsonData()` pada `src/main.cpp`.
+Nama field bisa disesuaikan di fungsi `jsonData()` pada `ph_node/ph_node.ino`.
 
 ## Perintah Serial (115200, ketik lalu Enter)
 | Perintah | Kegunaan |
@@ -62,6 +62,8 @@ Kalibrasi dan pengaturan tersimpan di flash (EEPROM).
 
 ## Build & flash
 **Tanpa install:** buka https://davidsetiadi.github.io/flasher/ di Chrome/Edge, pilih **Node pH (Wemos D1 mini)**, Connect, Install. Atau unduh `ph_node_d1mini.bin` dari Releases dan flash di alamat `0x0`.
+
+**Arduino IDE:** unduh repo (Code → Download ZIP), buka `ph_node/ph_node.ino` (tab `page.h` ikut terbuka). Board: **LOLIN(WEMOS) D1 R2 & mini**, library: **WiFiManager by tzapu**.
 
 **PlatformIO:**
 ```
