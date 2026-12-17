@@ -1,0 +1,71 @@
+name: Build firmware
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio
+          key: pio-${{ hashFiles('platformio.ini') }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build
+        run: pio run -e d1_mini
+
+      - name: Siapkan file flash
+        run: |
+          mkdir -p dist
+          # ESP8266: firmware.bin sudah berisi bootloader, flash di alamat 0x0
+          cp .pio/build/d1_mini/firmware.bin dist/ph_node_d1mini.bin
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: dist/
+
+      - name: Terbitkan release "latest"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest dist/*.bin \
+            --target "$GITHUB_SHA" \
+            --title "Firmware terbaru (${GITHUB_SHA::7})" \
+            --notes "Flash ph_node_d1mini.bin di alamat 0x0 (Wemos D1 mini / ESP8266)."
+
+  update-flasher:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Picu deploy davidsetiadi/flasher
+        env:
+          FLASHER_TOKEN: ${{ secrets.FLASHER_TOKEN }}
+        run: |
+          if [ -z "$FLASHER_TOKEN" ]; then
+            echo "Secret FLASHER_TOKEN belum diisi, flasher akan update sendiri lewat jadwal 3 jam."
+            exit 0
+          fi
+          curl -fsS -X POST -H "Authorization: Bearer $FLASHER_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/davidsetiadi/flasher/dispatches \
+            -d '{"event_type":"firmware-updated"}'

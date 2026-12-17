@@ -53,6 +53,9 @@ Nama field bisa disesuaikan di fungsi `jsonData()` pada `src/main.cpp`.
 Kalibrasi dan pengaturan tersimpan di flash (EEPROM).
 
 ## Build & flash
+**Tanpa install:** buka https://davidsetiadi.github.io/flasher/ di Chrome/Edge, pilih **Node pH (Wemos D1 mini)**, Connect, Install. Atau unduh `ph_node_d1mini.bin` dari Releases dan flash di alamat `0x0`.
+
+**PlatformIO:**
 ```
 pio run -t upload
 pio device monitor
