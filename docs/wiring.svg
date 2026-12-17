@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Arial, Helvetica, sans-serif">
+  <title>Wiring Wemos D1 mini ke modul pH PH-4502C dengan divider 1k/2k</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5E5E5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="680" height="380" fill="#FFFFFF"/>
+
+  <rect x="60" y="60" width="170" height="180" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="80" y="88" font-size="15" font-weight="bold" fill="#3C3489">Wemos D1 mini</text>
+  <text x="218" y="114" font-size="13" text-anchor="end" fill="#3C3489">5V</text>
+  <text x="218" y="154" font-size="13" text-anchor="end" fill="#3C3489">A0</text>
+  <text x="218" y="214" font-size="13" text-anchor="end" fill="#3C3489">G</text>
+
+  <rect x="450" y="60" width="170" height="180" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="470" y="88" font-size="15" font-weight="bold" fill="#085041">Modul pH</text>
+  <text x="470" y="106" font-size="12" fill="#0F6E56">PH-4502C</text>
+  <text x="462" y="134" font-size="13" fill="#085041">V+</text>
+  <text x="462" y="154" font-size="13" fill="#085041">Po</text>
+  <text x="462" y="214" font-size="13" fill="#085041">G (dekat V+)</text>
+
+  <polyline points="230,110 440,110 440,130 450,130" fill="none" stroke="#E24B4A" stroke-width="2"/>
+  <line x1="230" y1="210" x2="450" y2="210" stroke="#444444" stroke-width="2"/>
+
+  <line x1="450" y1="150" x2="440" y2="150" stroke="#EF9F27" stroke-width="2"/>
+  <rect x="370" y="138" width="70" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B"/>
+  <text x="405" y="154" font-size="12" text-anchor="middle" fill="#633806">R1 1k</text>
+  <line x1="370" y1="150" x2="230" y2="150" stroke="#EF9F27" stroke-width="2"/>
+  <circle cx="320" cy="150" r="4" fill="#EF9F27"/>
+  <text x="275" y="140" font-size="12" text-anchor="middle" fill="#633806">maks 3,3V</text>
+  <line x1="320" y1="154" x2="320" y2="166" stroke="#EF9F27" stroke-width="2"/>
+  <rect x="308" y="166" width="24" height="32" rx="4" fill="#FAEEDA" stroke="#854F0B"/>
+  <text x="340" y="186" font-size="12" fill="#633806">R2 2k</text>
+  <line x1="320" y1="198" x2="320" y2="210" stroke="#444444" stroke-width="2"/>
+  <circle cx="320" cy="210" r="4" fill="#444444"/>
+
+  <rect x="60" y="290" width="170" height="44" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+  <text x="145" y="317" font-size="14" font-weight="bold" text-anchor="middle" fill="#2C2C2C">Adaptor USB 5V</text>
+  <line x1="145" y1="290" x2="145" y2="244" stroke="#5E5E5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="460" y="290" width="150" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="535" y="317" font-size="14" font-weight="bold" text-anchor="middle" fill="#085041">Probe pH (BNC)</text>
+  <line x1="535" y1="290" x2="535" y2="244" stroke="#5E5E5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="340" y="365" font-size="12" text-anchor="middle" fill="#5E5E5E">Adaptor sendiri, tidak ada kabel ke box sensor lain (isolasi penuh)</text>
+</svg>
